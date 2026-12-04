@@ -125,3 +125,23 @@ header > .altum-return:hover { background: #5b0d21; color: #fff; }
   header > .altum-return + .header-cta { display: none; }
   header > .altum-return { margin-left: auto; padding-inline: 11px; }
 }
+
+/* Draft: logo-colour contact section and direct WhatsApp contact. */
+.contacts{
+ background:radial-gradient(ellipse at 4% 100%,#e86f182b 0%,transparent 52%),linear-gradient(125deg,#761020 0%,#b11528 54%,#8e1126 100%);
+}
+.direct-contacts{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+.direct-contacts a{display:flex;justify-content:center;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border:1px solid #bc8b96;border-radius:30px;color:#b11528;font-size:16px;transition:background .2s,color .2s}
+.direct-contacts a:hover{background:#b11528;color:white}
+.direct-contacts svg,.footer-whatsapp svg{width:22px;height:22px;flex:none}
+.footer-whatsapp{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.footer-bottom{flex-wrap:wrap;align-items:center}
+@media(max-width:420px){.direct-contacts{grid-template-columns:1fr}}
+
+/* Translucent Altum symbol with a slowly shifting light layer. */
+.contacts{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#700e24 0%,#b11528 53%,#820f29 100%)}
+.contacts::before{content:"";position:absolute;inset:-35%;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 25% 65%,#f67b263d,transparent 44%),radial-gradient(ellipse at 75% 25%,#d5234738,transparent 48%);animation:contact-light 16s ease-in-out infinite alternate}
+.contacts>.contact-emblem{position:absolute;left:7%;bottom:-19%;width:58%;height:auto;opacity:.13;transform:rotate(-13deg);z-index:-1;pointer-events:none}
+@keyframes contact-light{from{transform:translate(-4%,2%) rotate(-5deg)}to{transform:translate(7%,-5%) rotate(9deg)}}
+@media(max-width:760px){.contacts>.contact-emblem{width:125%;left:10%;bottom:auto;top:40px;opacity:.12;transform:rotate(13deg)}}
+@media(prefers-reduced-motion:reduce){.contacts::before{animation:none}}
